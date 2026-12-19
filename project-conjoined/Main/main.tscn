@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ctjpb0t8crd4g"]
+
+[ext_resource type="PackedScene" uid="uid://cskffrwigxe5o" path="res://Keyboard/Keyboard.tscn" id="1_yh5la"]
+
+[node name="Main" type="Node2D" unique_id=1129635367]
+
+[node name="Keyboard" parent="." unique_id=1879682411 instance=ExtResource("1_yh5la")]

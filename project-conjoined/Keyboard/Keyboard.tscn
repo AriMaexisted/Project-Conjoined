@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cskffrwigxe5o"]
+
+[ext_resource type="Texture2D" uid="uid://18h5qslwrnjo" path="res://icon.svg" id="1_1wecu"]
+[ext_resource type="Script" uid="uid://bqks2il7oq3ds" path="res://Keyboard/keyboard.gd" id="1_e36jb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e36jb"]
+size = Vector2(100, 100)
+
+[node name="Keyboard" type="CharacterBody2D" unique_id=1879682411]
+script = ExtResource("1_e36jb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=626512607]
+shape = SubResource("RectangleShape2D_e36jb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=729498718]
+scale = Vector2(0.781, 0.781)
+texture = ExtResource("1_1wecu")
