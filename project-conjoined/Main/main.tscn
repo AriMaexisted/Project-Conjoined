@@ -2,6 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://cskffrwigxe5o" path="res://Keyboard/Keyboard.tscn" id="1_yh5la"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yh5la"]
+
 [node name="Main" type="Node2D" unique_id=1129635367]
 
 [node name="Keyboard" parent="." unique_id=1879682411 instance=ExtResource("1_yh5la")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1955578403]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1001226599]
+shape = SubResource("RectangleShape2D_yh5la")
