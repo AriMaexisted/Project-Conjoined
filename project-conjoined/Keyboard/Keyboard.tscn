@@ -2,34 +2,142 @@
 
 [ext_resource type="Texture2D" uid="uid://18h5qslwrnjo" path="res://icon.svg" id="1_1wecu"]
 [ext_resource type="Script" uid="uid://bqks2il7oq3ds" path="res://Keyboard/keyboard.gd" id="1_e36jb"]
+[ext_resource type="Texture2D" uid="uid://bo0hhptj8cwod" path="res://sprites/Spritesheet.png" id="2_e36jb"]
+[ext_resource type="Texture2D" uid="uid://dypl64jt2vcl" path="res://sprites/Rope.png" id="4_66l2g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e36jb"]
-size = Vector2(100, 100)
+size = Vector2(110, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6dccd"]
+atlas = ExtResource("2_e36jb")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_66l2g"]
+atlas = ExtResource("2_e36jb")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8c7w"]
+atlas = ExtResource("2_e36jb")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_usw0e"]
+atlas = ExtResource("2_e36jb")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2lyyv"]
+atlas = ExtResource("2_e36jb")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1b81u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6dccd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_66l2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s8c7w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_usw0e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2lyyv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_1wecu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6dccd"]
-size = Vector2(128, 128)
+size = Vector2(95, 95)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hykhr"]
+atlas = ExtResource("2_e36jb")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8fsqg"]
+atlas = ExtResource("2_e36jb")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4p63c"]
+atlas = ExtResource("2_e36jb")
+region = Rect2(1536, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xk1wt"]
+atlas = ExtResource("2_e36jb")
+region = Rect2(0, 1024, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_76vt0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hykhr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8fsqg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4p63c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xk1wt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1b81u"]
+atlas = ExtResource("2_e36jb")
+region = Rect2(1536, 512, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hykhr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1b81u")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Keyboard" type="CharacterBody2D" unique_id=1879682411]
+z_index = 1
 collision_mask = 12
 script = ExtResource("1_e36jb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=626512607]
 shape = SubResource("RectangleShape2D_e36jb")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=729498718]
-scale = Vector2(0.781, 0.781)
-texture = ExtResource("1_1wecu")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1804524700]
+scale = Vector2(0.245, 0.245)
+sprite_frames = SubResource("SpriteFrames_1b81u")
+frame = 1
 
 [node name="Line2D" type="Line2D" parent="." unique_id=619488034]
-texture = ExtResource("1_1wecu")
+z_as_relative = false
+texture = ExtResource("4_66l2g")
 texture_mode = 1
 
 [node name="Mouse" type="CharacterBody2D" parent="." unique_id=201296622]
+z_index = 1
 collision_layer = 2
 collision_mask = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Mouse" unique_id=1380486068]
 shape = SubResource("RectangleShape2D_6dccd")
 
-[node name="Sprite2D" type="Sprite2D" parent="Mouse" unique_id=265730682]
-texture = ExtResource("1_1wecu")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Mouse" unique_id=1052297315]
+scale = Vector2(0.245, 0.245)
+sprite_frames = SubResource("SpriteFrames_76vt0")
+
+[node name="GhostMouse" type="AnimatedSprite2D" parent="." unique_id=1017564275]
+scale = Vector2(0.245, 0.245)
+sprite_frames = SubResource("SpriteFrames_hykhr")

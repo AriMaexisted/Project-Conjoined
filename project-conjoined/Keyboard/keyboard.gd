@@ -11,14 +11,33 @@ var mouseInPlay = true
 
 var lastMousePos = Vector2.ZERO
 
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+
 
 func _physics_process(delta: float) -> void:
 	
 	line.points = PackedVector2Array([Vector2.ZERO,mouse.position])
 	
+
 	
 	velocity = Input.get_vector("left", "right", "up", "down") * SPEED
-	
+	if velocity == Vector2.ZERO:
+		$Sprite2D.frame = 0
+		
+	if Input.is_action_pressed("right"):
+		$Sprite2D.frame = 1
+	elif Input.is_action_pressed("down"):
+		$Sprite2D.frame = 2
+	elif Input.is_action_pressed("left"):
+		$Sprite2D.frame = 3
+	elif Input.is_action_pressed("up"):
+		$Sprite2D.frame = 4
+		
+	if Input.is_action_pressed("click"):
+		mouse.get_node("Sprite2D").frame = 3
+	if Input.is_action_just_released("click"):
+		mouse.get_node("Sprite2D").frame = 0
 		
 	if mouseInPlay:
 		var prediction = (global_position + velocity*delta)-mouse.global_position
@@ -31,23 +50,20 @@ func _physics_process(delta: float) -> void:
 		mouse.velocity = target * 50.0
 		mouse.move_and_slide()
 		
-		print(get_global_mouse_position().distance_squared_to(mouse.global_position))
 		if (get_global_mouse_position().distance_squared_to(mouse.global_position) > 4000.0):
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			$GhostMouse.visible = true
 		else:
-			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+			$GhostMouse.visible = false
 			
-		
+			
+	
 		
 	else:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		$GhostMouse.visible = false
 	
-	#var offset := get_global_mouse_position() - global_position
-	#
-	#if (offset.length() > MaxMouseDist) && mouseInPlay:
-	#	get_viewport().warp_mouse(global_position + offset.normalized() * MaxMouseDist)
-	#	mouse.global_position = (global_position + offset.normalized() * MaxMouseDist * get_viewport().get_canvas_transform())
 		
 	if Input.is_action_just_pressed("ui_cancel"):
 		mouseInPlay = !mouseInPlay
+	
+	$GhostMouse.global_position = get_global_mouse_position()
 		
