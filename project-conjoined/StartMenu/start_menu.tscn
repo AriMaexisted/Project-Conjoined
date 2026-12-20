@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://eo50pi7avx4l"]
+
+[ext_resource type="Texture2D" uid="uid://bo0hhptj8cwod" path="res://sprites/Spritesheet.png" id="1_xs5ms"]
+[ext_resource type="Script" uid="uid://bggux4op6y6sq" path="res://StartMenu/start_menu.gd" id="1_y6j7s"]
+[ext_resource type="Texture2D" uid="uid://maija72k7ahk" path="res://sprites/Logo.png" id="3_k7psi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6j7s"]
+atlas = ExtResource("1_xs5ms")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k7psi"]
+atlas = ExtResource("1_xs5ms")
+region = Rect2(0, 1024, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ke5n6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6j7s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k7psi")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="StartMenu" type="Control" unique_id=654587496]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y6j7s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=660440171]
+position = Vector2(500, 290)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_k7psi")
+
+[node name="Button2" type="Button" parent="." unique_id=245188583]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Cursor" type="AnimatedSprite2D" parent="." unique_id=1032730742]
+scale = Vector2(0.245, 0.245)
+sprite_frames = SubResource("SpriteFrames_ke5n6")
