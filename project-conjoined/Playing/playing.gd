@@ -15,14 +15,26 @@ const STARTPOS = [
 const GOALPOS = [
 	Vector2(925, 500),
 	Vector2(925, 300),
-	Vector2(1000, 1000)
+	Vector2(925, 500),
+	
 ]
 
+@onready var levels = [$Level1, $Level2, $Level3]
+
 const ROPELEN = [300, 500, 500]
+
+const BOXPATH = preload("res://Box/box.tscn")
+var boxes = []
+
+@onready var levelTwo = $Level2
+
+var lvl3btn = false
 
 func _ready() -> void:
 	$Keyboard.global_position = STARTPOS[0]
 	$"Goal/Level 2".disabled = true
+	$AnimatedSprite2D.frame = 0
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 func _on_goal_body_entered(body: Node2D) -> void:
 	if(body.name == "Mouse"):
@@ -37,6 +49,7 @@ func _on_goal_body_exited(body: Node2D) -> void:
 		borWin = false
 
 func _process(delta: float) -> void:
+	print($Keyboard.global_position)
 	if (borWin && rowWin):
 		borWin = false
 		rowWin = false
@@ -47,7 +60,8 @@ func _process(delta: float) -> void:
 		Input.warp_mouse(STARTPOS[level] * get_canvas_transform())
 		$Goal.global_position = GOALPOS[level]
 		$Keyboard.MaxMouseDist = ROPELEN[level]
+		for nlevel:Node2D in levels:
+			nlevel.global_position = Vector2(-500,-500)
+		levels[level].global_position = Vector2(500, 500)
 	
 	$"Goal/Level 2".disabled = (level != 1)
-		
-		

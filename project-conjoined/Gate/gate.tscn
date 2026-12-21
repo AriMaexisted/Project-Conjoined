@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dv50lb06gnkw7"]
+
+[ext_resource type="Texture2D" uid="uid://c1jv27nfrewyg" path="res://sprites/Gates.png" id="1_4hd7c"]
+[ext_resource type="Script" uid="uid://dxil6gqjp66a6" path="res://Gate/gate.gd" id="1_gh5lt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gh5lt"]
+size = Vector2(100, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4fki"]
+atlas = ExtResource("1_4hd7c")
+region = Rect2(0, 0, 100, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ravtl"]
+atlas = ExtResource("1_4hd7c")
+region = Rect2(100, 0, 100, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tj0fk"]
+atlas = ExtResource("1_4hd7c")
+region = Rect2(200, 0, 100, 300)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a0s5i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4fki")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ravtl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tj0fk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Gate" type="Node2D" unique_id=218539536]
+script = ExtResource("1_gh5lt")
+
+[node name="Level3Gate" type="StaticBody2D" parent="." unique_id=6788770]
+collision_layer = 8
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Level3Gate" unique_id=1893190234]
+position = Vector2(93, 30)
+shape = SubResource("RectangleShape2D_gh5lt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Level3Gate" unique_id=2056312150]
+position = Vector2(93, 30)
+sprite_frames = SubResource("SpriteFrames_a0s5i")
