@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b4yq5a5h6rbj5" path="res://Playing/playing.gd" id="1_t184y"]
 [ext_resource type="PackedScene" uid="uid://cskffrwigxe5o" path="res://Keyboard/Keyboard.tscn" id="2_t184y"]
 [ext_resource type="Texture2D" uid="uid://bsrbs6k345usy" path="res://sprites/Frame 188.png" id="3_t7flx"]
+[ext_resource type="PackedScene" uid="uid://csfv1yqdt60u7" path="res://Box/box.tscn" id="4_mujgr"]
 [ext_resource type="PackedScene" uid="uid://dv50lb06gnkw7" path="res://Gate/gate.tscn" id="5_mvbii"]
 [ext_resource type="PackedScene" uid="uid://bluc5n8idhrm3" path="res://Button/Button.tscn" id="6_0ktk3"]
 
@@ -85,13 +86,25 @@ size = Vector2(100, 300)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rvgv0"]
 size = Vector2(100, 350)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uji73"]
+size = Vector2(100, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7k1w3"]
+size = Vector2(270, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tj0fk"]
+size = Vector2(100, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d4fki"]
+size = Vector2(550, 100)
+
 [node name="Playing" type="Node2D" unique_id=423038285]
 script = ExtResource("1_t184y")
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1061955099]
 position = Vector2(-500, -500)
 sprite_frames = SubResource("SpriteFrames_d4fki")
-frame = 3
+frame = 4
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1188072036]
 position = Vector2(500, 500)
@@ -179,12 +192,76 @@ position = Vector2(93, -295)
 shape = SubResource("RectangleShape2D_rvgv0")
 
 [node name="Gate" parent="Level3" unique_id=218539536 instance=ExtResource("5_mvbii")]
+position = Vector2(93, 33)
 
 [node name="Button" parent="Level3" unique_id=1936653186 node_paths=PackedStringArray("gate") instance=ExtResource("6_0ktk3")]
 position = Vector2(308, -374)
 gate = NodePath("../Gate")
 
 [node name="Level4" type="Node2D" parent="." unique_id=331196802]
+visible = false
+position = Vector2(-500, -500)
+
+[node name="Level2Bor" type="StaticBody2D" parent="Level4" unique_id=1734673367]
+position = Vector2(-50, -400)
+collision_layer = 8
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Level4/Level2Bor" unique_id=1949616972]
+shape = SubResource("RectangleShape2D_uji73")
+
+[node name="Level2Row" type="StaticBody2D" parent="Level4" unique_id=1243196762]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level4/Level2Row" unique_id=1733049201]
+position = Vector2(-50, 250)
+shape = SubResource("RectangleShape2D_0ktk3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Level4/Level2Row" unique_id=1901311639]
+position = Vector2(40, 50)
+shape = SubResource("RectangleShape2D_7k1w3")
+
+[node name="BorGate" parent="Level4" unique_id=487742663 instance=ExtResource("5_mvbii")]
+position = Vector2(-50, -150)
+
+[node name="Gate" parent="Level4" unique_id=1841422985 instance=ExtResource("5_mvbii")]
+position = Vector2(325, 50)
+rotation = 1.5707964
+gateType = 1
+
+[node name="Button" parent="Level4" unique_id=255711703 node_paths=PackedStringArray("gate") instance=ExtResource("6_0ktk3")]
+position = Vector2(215, -363)
+gate = NodePath("../BorGate")
+
+[node name="Button2" parent="Level4" unique_id=8322480 node_paths=PackedStringArray("gate") instance=ExtResource("6_0ktk3")]
+position = Vector2(154, 249)
+gate = NodePath("../Gate")
+
+[node name="Level5" type="Node2D" parent="." unique_id=760646868]
+position = Vector2(-500, -500)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Level5" unique_id=1171281117]
+collision_layer = 4
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level5/StaticBody2D" unique_id=1269747461]
+position = Vector2(0, 100)
+shape = SubResource("RectangleShape2D_tj0fk")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Level5/StaticBody2D" unique_id=1217912848]
+position = Vector2(-225, 60)
+shape = SubResource("RectangleShape2D_d4fki")
+
+[node name="Gate" parent="Level5" unique_id=10279854 instance=ExtResource("5_mvbii")]
+position = Vector2(0, 325)
+gateType = 2
+
+[node name="Button" parent="Level5" unique_id=461614965 node_paths=PackedStringArray("gate") instance=ExtResource("6_0ktk3")]
+position = Vector2(-420, 168)
+gate = NodePath("../Gate")
+
+[node name="Box" parent="Level5" unique_id=1632070549 instance=ExtResource("4_mujgr")]
+position = Vector2(-115, 165)
 
 [connection signal="body_entered" from="Goal" to="." method="_on_goal_body_entered"]
 [connection signal="body_exited" from="Goal" to="." method="_on_goal_body_exited"]

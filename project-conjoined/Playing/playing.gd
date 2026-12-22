@@ -8,20 +8,23 @@ var level = 0
 
 const STARTPOS = [
 	Vector2(25, 450),
-	Vector2(25, 975),
-	Vector2(25, 450)
+	Vector2(25, 450),
+	Vector2(25, 450),
+	Vector2(25, 450),
+	Vector2(25, 875)
 ]
 
 const GOALPOS = [
 	Vector2(925, 500),
 	Vector2(925, 300),
 	Vector2(925, 500),
-	
+	Vector2(550, 650),
+	Vector2(925, 75)
 ]
 
-@onready var levels = [$Level1, $Level2, $Level3]
+@onready var levels = [$Level1, $Level2, $Level3, $Level4, $Level5]
 
-const ROPELEN = [300, 500, 500]
+const ROPELEN = [300, 500, 400, 400, 400]
 
 const BOXPATH = preload("res://Box/box.tscn")
 var boxes = []
@@ -33,8 +36,12 @@ var lvl3btn = false
 func _ready() -> void:
 	$Keyboard.global_position = STARTPOS[0]
 	$"Goal/Level 2".disabled = true
-	$AnimatedSprite2D.frame = 0
+	borWin = true
+	rowWin = true
+	level = 3
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	for nlevel:Node2D in levels:
+		nlevel.visible = true
 
 func _on_goal_body_entered(body: Node2D) -> void:
 	if(body.name == "Mouse"):
@@ -49,7 +56,6 @@ func _on_goal_body_exited(body: Node2D) -> void:
 		borWin = false
 
 func _process(delta: float) -> void:
-	print($Keyboard.global_position)
 	if (borWin && rowWin):
 		borWin = false
 		rowWin = false

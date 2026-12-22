@@ -39,12 +39,11 @@ animations = [{
 script = ExtResource("1_gh5lt")
 
 [node name="Level3Gate" type="StaticBody2D" parent="." unique_id=6788770]
-collision_layer = 8
+collision_layer = 0
+collision_mask = 3
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Level3Gate" unique_id=1893190234]
-position = Vector2(93, 30)
 shape = SubResource("RectangleShape2D_gh5lt")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Level3Gate" unique_id=2056312150]
-position = Vector2(93, 30)
 sprite_frames = SubResource("SpriteFrames_a0s5i")
