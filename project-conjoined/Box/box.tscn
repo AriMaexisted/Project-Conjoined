@@ -6,14 +6,13 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fvd0o"]
 size = Vector2(50, 50)
 
-[node name="Box" type="Node2D" unique_id=1632070549]
+[node name="Box" type="AnimatableBody2D" unique_id=1149654250]
+sync_to_physics = false
 script = ExtResource("1_fvd0o")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1917782218]
 scale = Vector2(0.245, 0.245)
 texture = ExtResource("1_47ldw")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1737829643]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1747365781]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1747365781]
 shape = SubResource("RectangleShape2D_fvd0o")

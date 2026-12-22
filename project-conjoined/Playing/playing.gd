@@ -11,7 +11,9 @@ const STARTPOS = [
 	Vector2(25, 450),
 	Vector2(25, 450),
 	Vector2(25, 450),
-	Vector2(25, 875)
+	Vector2(25, 875),
+	Vector2(25, 450),
+	Vector2(25, 450)
 ]
 
 const GOALPOS = [
@@ -19,12 +21,16 @@ const GOALPOS = [
 	Vector2(925, 300),
 	Vector2(925, 500),
 	Vector2(550, 650),
-	Vector2(925, 75)
+	Vector2(925, 75),
+	Vector2(925, 75),
+	Vector2(-1000, -1000)
 ]
 
-@onready var levels = [$Level1, $Level2, $Level3, $Level4, $Level5]
+var restarting = false
 
-const ROPELEN = [300, 500, 400, 400, 400]
+@onready var levels = [$Level1, $Level2, $Level3, $Level4, $Level5, $Level6, $Final]
+
+const ROPELEN = [300, 500, 400, 400, 400, 500, 500]
 
 const BOXPATH = preload("res://Box/box.tscn")
 var boxes = []
@@ -33,15 +39,16 @@ var boxes = []
 
 var lvl3btn = false
 
+var playing = true
+var currentTime = 0.0
+
 func _ready() -> void:
 	$Keyboard.global_position = STARTPOS[0]
 	$"Goal/Level 2".disabled = true
-	borWin = true
-	rowWin = true
-	level = 3
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	for nlevel:Node2D in levels:
 		nlevel.visible = true
+	$AnimatedSprite2D.frame = 0
 
 func _on_goal_body_entered(body: Node2D) -> void:
 	if(body.name == "Mouse"):
@@ -56,11 +63,18 @@ func _on_goal_body_exited(body: Node2D) -> void:
 		borWin = false
 
 func _process(delta: float) -> void:
+	if playing:
+		currentTime += delta
+		
+	print($AnimatedSprite2D.frame)
 	if (borWin && rowWin):
 		borWin = false
 		rowWin = false
 		level += 1
 		$AnimatedSprite2D.frame += 1
+		if(restarting):
+			$AnimatedSprite2D.frame = 0
+			restarting = false
 		$Keyboard.global_position = STARTPOS[level]
 		$Keyboard.get_node("Mouse").global_position = STARTPOS[level]
 		Input.warp_mouse(STARTPOS[level] * get_canvas_transform())
@@ -69,5 +83,21 @@ func _process(delta: float) -> void:
 		for nlevel:Node2D in levels:
 			nlevel.global_position = Vector2(-500,-500)
 		levels[level].global_position = Vector2(500, 500)
+		if(level == 4):
+			$Level5/Box.global_position = Vector2(350, 650)
+		if(level == 6):
+			playing = false
+			$Final/Label.text = "You win!!! \n\n Time:\n %d:%02d.%02d" % [int(currentTime/60), int(currentTime) % 60, int((currentTime - int(currentTime)) * 100)]
+
 	
 	$"Goal/Level 2".disabled = (level != 1)
+	
+
+
+
+func _on_button_pressed() -> void:
+	borWin = true
+	rowWin = true
+	level = -1
+	restarting = true
+	

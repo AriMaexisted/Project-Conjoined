@@ -5,8 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://cskffrwigxe5o" path="res://Keyboard/Keyboard.tscn" id="2_t184y"]
 [ext_resource type="Texture2D" uid="uid://bsrbs6k345usy" path="res://sprites/Frame 188.png" id="3_t7flx"]
 [ext_resource type="PackedScene" uid="uid://csfv1yqdt60u7" path="res://Box/box.tscn" id="4_mujgr"]
+[ext_resource type="Texture2D" uid="uid://dm3nwrb663db8" path="res://sprites/Frame 182.png" id="4_rvgv0"]
+[ext_resource type="Texture2D" uid="uid://cc5qian1dwhq6" path="res://sprites/Frame 187 (1).png" id="5_7k1w3"]
 [ext_resource type="PackedScene" uid="uid://dv50lb06gnkw7" path="res://Gate/gate.tscn" id="5_mvbii"]
 [ext_resource type="PackedScene" uid="uid://bluc5n8idhrm3" path="res://Button/Button.tscn" id="6_0ktk3"]
+[ext_resource type="FontFile" uid="uid://88x5jmqg20kb" path="res://Exfont-Regular.ttf" id="10_d4fki"]
+[ext_resource type="StyleBox" uid="uid://bbcc61johft0h" path="res://Button.tres" id="11_d4fki"]
+[ext_resource type="StyleBox" uid="uid://bus5bt1pr1xkk" path="res://ButtonHover.tres" id="12_ravtl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mujgr"]
 atlas = ExtResource("1_4bh2s")
@@ -20,10 +25,6 @@ region = Rect2(1000, 0, 1000, 1000)
 atlas = ExtResource("1_4bh2s")
 region = Rect2(2000, 0, 1000, 1000)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_0ktk3"]
-atlas = ExtResource("1_4bh2s")
-region = Rect2(0, 1000, 1000, 1000)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_rvgv0"]
 atlas = ExtResource("1_4bh2s")
 region = Rect2(1000, 1000, 1000, 1000)
@@ -31,10 +32,6 @@ region = Rect2(1000, 1000, 1000, 1000)
 [sub_resource type="AtlasTexture" id="AtlasTexture_uji73"]
 atlas = ExtResource("1_4bh2s")
 region = Rect2(2000, 1000, 1000, 1000)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7k1w3"]
-atlas = ExtResource("1_4bh2s")
-region = Rect2(1000, 2000, 1000, 1000)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_d4fki"]
 animations = [{
@@ -49,7 +46,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_mvbii")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_0ktk3")
+"texture": ExtResource("4_rvgv0")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rvgv0")
@@ -58,7 +55,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_uji73")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7k1w3")
+"texture": ExtResource("5_7k1w3")
 }],
 "loop": 1,
 "name": &"default",
@@ -98,13 +95,20 @@ size = Vector2(100, 150)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d4fki"]
 size = Vector2(550, 100)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fvd0o"]
+size = Vector2(100, 650)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7gthd"]
+custom_solver_bias = 1.0
+size = Vector2(100, 650)
+
 [node name="Playing" type="Node2D" unique_id=423038285]
 script = ExtResource("1_t184y")
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1061955099]
 position = Vector2(-500, -500)
 sprite_frames = SubResource("SpriteFrames_d4fki")
-frame = 4
+frame = 6
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1188072036]
 position = Vector2(500, 500)
@@ -213,10 +217,6 @@ shape = SubResource("RectangleShape2D_uji73")
 collision_layer = 16
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Level4/Level2Row" unique_id=1733049201]
-position = Vector2(-50, 250)
-shape = SubResource("RectangleShape2D_0ktk3")
-
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Level4/Level2Row" unique_id=1901311639]
 position = Vector2(40, 50)
 shape = SubResource("RectangleShape2D_7k1w3")
@@ -236,6 +236,13 @@ gate = NodePath("../BorGate")
 [node name="Button2" parent="Level4" unique_id=8322480 node_paths=PackedStringArray("gate") instance=ExtResource("6_0ktk3")]
 position = Vector2(154, 249)
 gate = NodePath("../Gate")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Level4" unique_id=867634208]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level4/StaticBody2D" unique_id=1733049201]
+position = Vector2(-50, 250)
+shape = SubResource("RectangleShape2D_0ktk3")
 
 [node name="Level5" type="Node2D" parent="." unique_id=760646868]
 position = Vector2(-500, -500)
@@ -263,5 +270,78 @@ gate = NodePath("../Gate")
 [node name="Box" parent="Level5" unique_id=1632070549 instance=ExtResource("4_mujgr")]
 position = Vector2(-115, 165)
 
+[node name="Level6" type="Node2D" parent="." unique_id=1994589867]
+visible = false
+position = Vector2(-500, -500)
+
+[node name="Level2Bor" type="StaticBody2D" parent="Level6" unique_id=1428648021]
+position = Vector2(-500, -500)
+collision_layer = 8
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Level6/Level2Bor" unique_id=588699861]
+position = Vector2(650, 650)
+shape = SubResource("RectangleShape2D_fvd0o")
+
+[node name="Level2Row" type="StaticBody2D" parent="Level6" unique_id=877196278]
+position = Vector2(-500, -500)
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level6/Level2Row" unique_id=1671050686]
+position = Vector2(350, 350)
+shape = SubResource("RectangleShape2D_7gthd")
+
+[node name="Gate" parent="Level6" unique_id=218884040 instance=ExtResource("5_mvbii")]
+position = Vector2(-150, 325)
+gateType = 1
+
+[node name="Gate2" parent="Level6" unique_id=563318375 instance=ExtResource("5_mvbii")]
+position = Vector2(150, -325)
+
+[node name="Button" parent="Level6" unique_id=530856525 node_paths=PackedStringArray("gate") instance=ExtResource("6_0ktk3")]
+position = Vector2(8, -141)
+gate = NodePath("../Gate")
+
+[node name="Button2" parent="Level6" unique_id=943339431 node_paths=PackedStringArray("gate") instance=ExtResource("6_0ktk3")]
+position = Vector2(5, 206)
+gate = NodePath("../Gate2")
+
+[node name="Final" type="Node2D" parent="." unique_id=716788070]
+position = Vector2(-500, -500)
+
+[node name="Label" type="Label" parent="Final" unique_id=653757941]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -184.0
+offset_top = -300.0
+offset_right = 184.0
+offset_bottom = -78.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_d4fki")
+theme_override_font_sizes/font_size = 100
+text = "You win!!!!
+
+Time:"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Final" unique_id=1401566261]
+offset_left = -150.0
+offset_top = 150.0
+offset_right = 150.0
+offset_bottom = 300.0
+theme_override_colors/font_color = Color(0, 0.4, 0.22745098, 1)
+theme_override_fonts/font = ExtResource("10_d4fki")
+theme_override_font_sizes/font_size = 100
+theme_override_styles/normal = ExtResource("11_d4fki")
+theme_override_styles/pressed = ExtResource("12_ravtl")
+theme_override_styles/hover = ExtResource("12_ravtl")
+text = "Restart?"
+
 [connection signal="body_entered" from="Goal" to="." method="_on_goal_body_entered"]
 [connection signal="body_exited" from="Goal" to="." method="_on_goal_body_exited"]
+[connection signal="pressed" from="Final/Button" to="." method="_on_button_pressed"]
