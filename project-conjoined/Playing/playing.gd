@@ -74,6 +74,8 @@ func _process(delta: float) -> void:
 		$AnimatedSprite2D.frame += 1
 		if(restarting):
 			$AnimatedSprite2D.frame = 0
+			currentTime = 0.0
+			playing = true
 			restarting = false
 		$Keyboard.global_position = STARTPOS[level]
 		$Keyboard.get_node("Mouse").global_position = STARTPOS[level]

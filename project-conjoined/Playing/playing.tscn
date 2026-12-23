@@ -108,7 +108,7 @@ script = ExtResource("1_t184y")
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1061955099]
 position = Vector2(-500, -500)
 sprite_frames = SubResource("SpriteFrames_d4fki")
-frame = 6
+frame = 4
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1188072036]
 position = Vector2(500, 500)
@@ -199,7 +199,7 @@ shape = SubResource("RectangleShape2D_rvgv0")
 position = Vector2(93, 33)
 
 [node name="Button" parent="Level3" unique_id=1936653186 node_paths=PackedStringArray("gate") instance=ExtResource("6_0ktk3")]
-position = Vector2(308, -374)
+position = Vector2(214, -395)
 gate = NodePath("../Gate")
 
 [node name="Level4" type="Node2D" parent="." unique_id=331196802]
@@ -245,6 +245,7 @@ position = Vector2(-50, 250)
 shape = SubResource("RectangleShape2D_0ktk3")
 
 [node name="Level5" type="Node2D" parent="." unique_id=760646868]
+visible = false
 position = Vector2(-500, -500)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Level5" unique_id=1171281117]
