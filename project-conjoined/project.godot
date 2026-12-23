@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Project Conjoined"
-run/main_scene="uid://de1hl2emtipe0"
+run/main_scene="uid://eo50pi7avx4l"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 

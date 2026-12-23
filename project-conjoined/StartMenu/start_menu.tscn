@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bo0hhptj8cwod" path="res://sprites/Spritesheet.png" id="1_xs5ms"]
 [ext_resource type="Script" uid="uid://bggux4op6y6sq" path="res://StartMenu/start_menu.gd" id="1_y6j7s"]
+[ext_resource type="FontFile" uid="uid://opah1bjcagks" path="res://Exfont.ttf" id="3_iueyo"]
 [ext_resource type="Texture2D" uid="uid://maija72k7ahk" path="res://sprites/Logo.png" id="3_k7psi"]
-[ext_resource type="FontFile" uid="uid://88x5jmqg20kb" path="res://Exfont-Regular.ttf" id="4_iueyo"]
 [ext_resource type="StyleBox" uid="uid://bbcc61johft0h" path="res://Button.tres" id="5_8wewb"]
 [ext_resource type="StyleBox" uid="uid://bus5bt1pr1xkk" path="res://ButtonHover.tres" id="6_6fxmp"]
 
@@ -43,10 +43,6 @@ position = Vector2(500, 290)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("3_k7psi")
 
-[node name="Cursor" type="AnimatedSprite2D" parent="." unique_id=1032730742]
-scale = Vector2(0.245, 0.245)
-sprite_frames = SubResource("SpriteFrames_ke5n6")
-
 [node name="Button" type="Button" parent="." unique_id=557710673]
 layout_mode = 0
 offset_left = 350.0
@@ -54,11 +50,15 @@ offset_top = 670.0
 offset_right = 650.0
 offset_bottom = 820.0
 theme_override_colors/font_color = Color(0, 0.4, 0.22745098, 1)
-theme_override_fonts/font = ExtResource("4_iueyo")
+theme_override_fonts/font = ExtResource("3_iueyo")
 theme_override_font_sizes/font_size = 100
 theme_override_styles/normal = ExtResource("5_8wewb")
 theme_override_styles/pressed = ExtResource("6_6fxmp")
 theme_override_styles/hover = ExtResource("6_6fxmp")
 text = "Start!"
+
+[node name="Cursor" type="AnimatedSprite2D" parent="." unique_id=1032730742]
+scale = Vector2(0.245, 0.245)
+sprite_frames = SubResource("SpriteFrames_ke5n6")
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
